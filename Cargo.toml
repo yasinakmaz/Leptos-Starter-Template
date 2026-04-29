@@ -1,0 +1,117 @@
+[workspace]
+members  = [".", "crates/domain", "crates/application", "crates/infrastructure"]
+resolver = "2"
+
+[workspace.dependencies]
+serde     = { version = "1.0.228", features = ["derive"] }
+thiserror = "2.0.18"
+tracing   = "0.1.44"
+
+# ─────────────────────────────────────────────
+[package]
+name    = "leptos-ui-project"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# ─────────────────────────────────────────────
+[dependencies]
+leptos        = { version = "0.8.19", features = [] }
+leptos_meta   = { version = "0.8.6" }
+leptos_router = { version = "0.8.13" }
+
+leptos_axum    = { version = "0.8.9",  optional = true }
+axum           = { version = "0.8.9",  optional = true }
+tokio          = { version = "1.52.1", features = ["full"], optional = true }
+tower          = { version = "0.5.3",  features = ["timeout", "util"], optional = true }
+tower-http     = { version = "0.6.8",  features = ["catch-panic", "compression-br", "compression-gzip", "compression-zstd", "cors", "fs", "request-id", "set-header", "timeout", "trace"], optional = true }
+tower_governor = { version = "0.8.0",  optional = true }
+governor       = { version = "0.10.4", optional = true }
+dotenvy        = { version = "0.15",   optional = true }
+
+# workspace internal crates (SSR-only)
+domain         = { path = "crates/domain",         optional = true }
+application    = { path = "crates/application",    optional = true }
+infrastructure = { path = "crates/infrastructure", optional = true }
+
+leptos_ui = "0.3.22"
+tw_merge  = { version = "0.1.21", features = ["variant"] }
+web-sys   = { version = "0.3.95", features = ["Storage", "Window", "Navigator", "Clipboard", "MediaQueryList", "Element", "HtmlElement", "DomRect", "NodeList", "KeyboardEvent", "Document", "EventTarget"] }
+js-sys    = "0.3.95"
+
+icons = { version = "0.18.2", features = ["leptos"] }
+
+wasm-bindgen             = { version = "0.2.118", optional = true }
+console_error_panic_hook = { version = "0.1.7",  optional = true }
+
+http      = "1.4.0"
+serde     = { workspace = true }
+thiserror = { workspace = true }
+tracing   = { workspace = true, optional = true }
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"], optional = true }
+strum      = "0.28.0"
+serde_json = "1.0.149"
+validator  = "0.20.0"
+time       = "0.3.47"
+
+# ─────────────────────────────────────────────
+[features]
+default = ["hydrate"]
+
+hydrate = [
+    "dep:wasm-bindgen",
+    "dep:console_error_panic_hook",
+    "leptos/hydrate",
+]
+
+ssr = [
+    "dep:leptos_axum",
+    "dep:axum",
+    "dep:tokio",
+    "dep:tower",
+    "dep:tower-http",
+    "dep:tower_governor",
+    "dep:governor",
+    "dep:dotenvy",
+    "dep:tracing",
+    "dep:tracing-subscriber",
+    "dep:domain",
+    "dep:application",
+    "dep:infrastructure",
+    "leptos/ssr",
+    "leptos_meta/ssr",
+    "leptos_router/ssr",
+]
+
+# ─────────────────────────────────────────────
+[package.metadata.leptos]
+output-name          = "leptos-ui-project"
+site-root            = "target/site"
+site-pkg-dir         = "pkg"
+tailwind-input-file  = "style/main.css"
+assets-dir           = "public"
+site-addr            = "127.0.0.1:3000"
+reload-port          = 3001
+end2end-cmd          = ""
+browserquery         = "defaults"
+bin-features         = ["ssr"]
+lib-features         = ["hydrate"]
+
+# ─────────────────────────────────────────────
+[profile.dev]
+opt-level = 0
+
+[profile.dev.package."*"]
+opt-level = 0
+
+[profile.release]
+opt-level        = 3
+codegen-units    = 1
+lto              = "fat"
+panic            = "abort"
+incremental      = false
+debug            = false
+overflow-checks  = false
+strip            = false

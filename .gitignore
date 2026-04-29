@@ -1,0 +1,17 @@
+/target
+
+/target/site
+
+/node_modules
+/.npm
+
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/
+*.iml
+
+.env
+.env.local
+.env.*.local

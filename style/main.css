@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --selection: #bd4901;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --selection: #bd4901;
+}
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.ui-grid {
+  display: grid;
+  min-width: 0;
+  width: 100%;
+  grid-template-columns: repeat(var(--ui-grid-cols, 12), minmax(0, 1fr));
+  gap: var(--ui-grid-row-gap, var(--ui-grid-gap, 24px))
+    var(--ui-grid-column-gap, var(--ui-grid-gap, 24px));
+  align-items: var(--ui-grid-align, stretch);
+  justify-items: var(--ui-grid-justify, stretch);
+}
+
+.ui-grid[data-dense="true"] {
+  grid-auto-flow: row dense;
+}
+
+.ui-grid__item {
+  min-width: 0;
+  grid-column: span var(--ui-grid-span-xs, 12) / span var(--ui-grid-span-xs, 12);
+}
+
+@media (min-width: 640px) {
+  .ui-grid__item {
+    grid-column: span var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12)) / span
+      var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12));
+  }
+}
+
+@media (min-width: 768px) {
+  .ui-grid__item {
+    grid-column: span var(--ui-grid-span-md, var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12))) / span
+      var(--ui-grid-span-md, var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ui-grid__item {
+    grid-column: span var(--ui-grid-span-lg, var(--ui-grid-span-md, var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12)))) / span
+      var(--ui-grid-span-lg, var(--ui-grid-span-md, var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12))));
+  }
+}
+
+@media (min-width: 1280px) {
+  .ui-grid__item {
+    grid-column: span var(--ui-grid-span-xl, var(--ui-grid-span-lg, var(--ui-grid-span-md, var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12))))) / span
+      var(--ui-grid-span-xl, var(--ui-grid-span-lg, var(--ui-grid-span-md, var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12)))));
+  }
+}
+
+@media (min-width: 1536px) {
+  .ui-grid__item {
+    grid-column: span var(--ui-grid-span-xxl, var(--ui-grid-span-xl, var(--ui-grid-span-lg, var(--ui-grid-span-md, var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12)))))) / span
+      var(--ui-grid-span-xxl, var(--ui-grid-span-xl, var(--ui-grid-span-lg, var(--ui-grid-span-md, var(--ui-grid-span-sm, var(--ui-grid-span-xs, 12))))));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    min-height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply min-h-screen bg-background text-foreground;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: #fff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--selection) 74%, transparent)
+      transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(var(--selection), var(--selection)) padding-box,
+      transparent border-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background:
+      linear-gradient(color-mix(in oklab, var(--selection) 88%, white), color-mix(in oklab, var(--selection) 88%, white)) padding-box,
+      transparent border-box;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  dialog {
+    margin: auto;
+  }
+}
